@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudoku — Game Centre</title>
+<meta name="description" content="Play Sudoku, a solo number puzzle, free in your browser.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="game-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../games.html">Games</a> / Sudoku</div>
+      <h1>Sudoku</h1>
+      <p>Solo play. Fill the 9×9 grid so every row, column, and 3×3 box contains the digits 1–9 exactly once.</p>
+      <div class="game-meta">
+        <span class="tag tag-one">1 Player</span>
+        <span class="tag tag-one" style="background:transparent;border-color:var(--line);color:var(--muted);">Adjustable difficulty</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-area container">
+    <div class="board-panel">
+      <div class="scoreboard" style="width:100%;">
+        <div class="score-chip">
+          <div class="label">Time</div>
+          <div class="value" id="time">0:00</div>
+        </div>
+        <div class="score-chip">
+          <div class="label">Given</div>
+          <div class="value" id="given">—</div>
+        </div>
+        <div class="score-chip">
+          <div class="label">Mistakes</div>
+          <div class="value" id="mistakes">0</div>
+        </div>
+      </div>
+
+      <div class="status-line win-banner" id="status">Fill in every empty square</div>
+
+      <div class="sudoku-board" id="board" aria-label="Sudoku grid"></div>
+
+      <div class="filter-row" id="difficulty-row">
+        <button class="filter-btn active" data-level="easy">Easy</button>
+        <button class="filter-btn" data-level="medium">Medium</button>
+        <button class="filter-btn" data-level="hard">Hard</button>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn-sm primary" id="check">Check board</button>
+        <button class="btn-sm" id="new-game">New puzzle</button>
+        <button class="btn-sm" id="reveal">Reveal solution</button>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="info-card">
+        <h3>How to play</h3>
+        <ul>
+          <li>Click a blank square and type a digit 1–9.</li>
+          <li>Bold squares are locked givens and can't be edited.</li>
+          <li>"Check board" highlights any row, column, or box conflicts in red.</li>
+          <li>Pick a difficulty to change how many squares start filled in.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Tip</h3>
+        <p>Scan one number at a time across the whole grid — it's often faster than solving square by square.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre</span>
+    <a href="../games.html">← All games</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="js/sudoku.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe — Game Centre</title>
+<meta name="description" content="Play Tic Tac Toe, a two-player hot-seat game, free in your browser.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="game-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../games.html">Games</a> / Tic Tac Toe</div>
+      <h1>Tic Tac Toe</h1>
+      <p>Hot‑seat, 2 players. Take turns tapping a square — first to line up three marks across, down, or diagonally wins the round.</p>
+      <div class="game-meta">
+        <span class="tag tag-two">2 Player</span>
+        <span class="tag tag-one" style="background:transparent;border-color:var(--line);color:var(--muted);">Easy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-area container">
+    <div class="board-panel">
+      <div class="scoreboard" style="width:100%;">
+        <div class="score-chip active" id="chip-x">
+          <div class="label">Player X</div>
+          <div class="value" id="score-x">0</div>
+        </div>
+        <div class="score-chip" id="chip-o">
+          <div class="label">Player O</div>
+          <div class="value" id="score-o">0</div>
+        </div>
+        <div class="score-chip">
+          <div class="label">Ties</div>
+          <div class="value" id="score-t">0</div>
+        </div>
+      </div>
+
+      <div class="status-line" id="status">Player X's turn</div>
+
+      <div class="ttt-board" id="board" role="grid" aria-label="Tic Tac Toe board"></div>
+
+      <div class="controls-row">
+        <button class="btn-sm primary" id="reset-round">New round</button>
+        <button class="btn-sm" id="reset-match">Reset match</button>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="info-card">
+        <h3>How to play</h3>
+        <ul>
+          <li>Player X always opens the match.</li>
+          <li>Tap any empty square to place your mark.</li>
+          <li>Three marks in a row — any direction — wins the round.</li>
+          <li>Full board with no line? It's a tie.</li>
+          <li>Loser of the previous round opens the next one.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Tip</h3>
+        <p>Taking the centre square first gives you the most possible winning lines to build toward.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre</span>
+    <a href="../games.html">← All games</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="js/tic-tac-toe.js"></script>
+</body>
+</html>

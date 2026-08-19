@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect Four — Game Centre</title>
+<meta name="description" content="Play Connect Four, a two-player drop-disc game, free in your browser.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="game-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../games.html">Games</a> / Connect Four</div>
+      <h1>Connect Four</h1>
+      <p>Hot‑seat, 2 players. Click a column to drop your disc. First to connect four in a row — across, down, or diagonally — wins.</p>
+      <div class="game-meta">
+        <span class="tag tag-two">2 Player</span>
+        <span class="tag tag-one" style="background:transparent;border-color:var(--line);color:var(--muted);">Medium</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-area container">
+    <div class="board-panel">
+      <div class="scoreboard" style="width:100%;">
+        <div class="score-chip active" id="chip-1">
+          <div class="label">Player 1 · Amber</div>
+          <div class="value" id="score-1">0</div>
+        </div>
+        <div class="score-chip" id="chip-2">
+          <div class="label">Player 2 · Cyan</div>
+          <div class="value" id="score-2">0</div>
+        </div>
+      </div>
+
+      <div class="status-line" id="status">Player 1's turn</div>
+
+      <div class="c4-cols" id="cols" aria-label="Connect Four columns"></div>
+      <div class="c4-board" id="board" role="grid" aria-label="Connect Four board"></div>
+
+      <div class="controls-row">
+        <button class="btn-sm primary" id="reset-round">New round</button>
+        <button class="btn-sm" id="reset-match">Reset match</button>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="info-card">
+        <h3>How to play</h3>
+        <ul>
+          <li>Click above any column to drop a disc there.</li>
+          <li>Discs stack from the bottom up.</li>
+          <li>Connect four discs in a row — horizontal, vertical, or diagonal — to win.</li>
+          <li>Board fills with no winner? It's a tie.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Tip</h3>
+        <p>Controlling the centre column gives you the most ways to build a line in every direction.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre</span>
+    <a href="../games.html">← All games</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="js/connect-four.js"></script>
+</body>
+</html>

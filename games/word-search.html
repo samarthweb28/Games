@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Hunt — Game Centre</title>
+<meta name="description" content="Play Word Hunt, a solo word search game, free in your browser.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="game-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../games.html">Games</a> / Word Hunt</div>
+      <h1>Word Hunt</h1>
+      <p>Solo play. Drag across letters — forward, backward, up, down, or diagonal — to find every word on the list.</p>
+      <div class="game-meta">
+        <span class="tag tag-one">1 Player</span>
+        <span class="tag tag-one" style="background:transparent;border-color:var(--line);color:var(--muted);">Medium</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-area container">
+    <div class="board-panel">
+      <div class="scoreboard" style="width:100%;">
+        <div class="score-chip">
+          <div class="label">Time</div>
+          <div class="value" id="time">0:00</div>
+        </div>
+        <div class="score-chip">
+          <div class="label">Found</div>
+          <div class="value" id="found-count">0 / 8</div>
+        </div>
+      </div>
+
+      <div class="status-line win-banner" id="status">Drag across letters to select a word</div>
+
+      <div class="ws-wrap">
+        <div class="ws-board" id="board" aria-label="Word search grid"></div>
+        <ul class="ws-words" id="word-list"></ul>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn-sm primary" id="new-game">New puzzle</button>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="info-card">
+        <h3>How to play</h3>
+        <ul>
+          <li>Press and drag from the first letter of a word to its last letter.</li>
+          <li>On touch, tap the first letter, then tap the last letter.</li>
+          <li>Words can run in any of 8 directions.</li>
+          <li>Found words turn cyan and get crossed off the list.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Tip</h3>
+        <p>Scan for uncommon letters first — like Q, X, or Z — they narrow down a word's location fast.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre</span>
+    <a href="../games.html">← All games</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="js/word-search.js"></script>
+</body>
+</html>

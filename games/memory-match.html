@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match — Game Centre</title>
+<meta name="description" content="Play Memory Match, a solo card-flipping memory game, free in your browser.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="../index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="game-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../games.html">Games</a> / Memory Match</div>
+      <h1>Memory Match</h1>
+      <p>Solo play. Flip two tiles at a time — find every matching pair in as few moves as you can.</p>
+      <div class="game-meta">
+        <span class="tag tag-one">1 Player</span>
+        <span class="tag tag-one" style="background:transparent;border-color:var(--line);color:var(--muted);">Easy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-area container">
+    <div class="board-panel">
+      <div class="scoreboard" style="width:100%;">
+        <div class="score-chip">
+          <div class="label">Moves</div>
+          <div class="value" id="moves">0</div>
+        </div>
+        <div class="score-chip">
+          <div class="label">Pairs</div>
+          <div class="value" id="pairs">0 / 8</div>
+        </div>
+        <div class="score-chip">
+          <div class="label">Time</div>
+          <div class="value" id="time">0:00</div>
+        </div>
+      </div>
+
+      <div class="status-line win-banner" id="status">Flip two tiles to find a pair</div>
+
+      <div class="mm-board" id="board" aria-label="Memory match board"></div>
+
+      <div class="controls-row">
+        <button class="btn-sm primary" id="reset">New game</button>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="info-card">
+        <h3>How to play</h3>
+        <ul>
+          <li>Tap a tile to flip it face up.</li>
+          <li>Tap a second tile — if the icons match, both stay face up.</li>
+          <li>No match? Both flip back down after a beat.</li>
+          <li>Clear all 8 pairs to win in the fewest moves.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Tip</h3>
+        <p>Say each icon out loud as you flip it — it makes the position stick in memory far better than looking alone.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre</span>
+    <a href="../games.html">← All games</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="js/memory-match.js"></script>
+</body>
+</html>
