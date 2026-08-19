@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Games — Game Centre</title>
+<meta name="description" content="Browse every game on the floor: two-player showdowns and solo brain games.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section style="padding:56px 0 20px;">
+    <div class="container">
+      <span class="eyebrow">◆ The full floor plan ◆</span>
+      <h1 style="font-family:var(--display); font-size:clamp(1.9rem,4vw,2.8rem); color:var(--amber); margin:14px 0 10px;">Every game, one lounge.</h1>
+      <p style="color:var(--muted); max-width:60ch; margin:0;">Five cabinets, split into two rooms: grab a friend for the head‑to‑head titles, or find a quiet corner for a solo puzzle.</p>
+      <div class="filter-row" style="margin-top:28px;">
+        <button class="filter-btn active" data-filter="all">All games</button>
+        <button class="filter-btn" data-filter="two">2 player</button>
+        <button class="filter-btn" data-filter="one">1 player</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="two-player">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">◆ Room one ◆</span>
+        <h2>Two‑player arena</h2>
+        <p>Hot‑seat games built for sharing one screen — take turns and settle the score.</p>
+      </div>
+      <div class="ticket-grid" data-group="two">
+
+        <article class="ticket" data-tag="two">
+          <div class="ticket-top">
+            <div class="ticket-icon">✕○</div>
+            <span class="tag tag-two">2 Player</span>
+          </div>
+          <h3>Tic Tac Toe</h3>
+          <p>The classic 3×3 grid showdown. First to three in a row — across, down, or diagonal — takes the round.</p>
+          <div class="ticket-foot">
+            <span class="difficulty">DIFFICULTY · EASY</span>
+            <a class="play-link" href="games/tic-tac-toe.html">Play →</a>
+          </div>
+        </article>
+
+        <article class="ticket" data-tag="two">
+          <div class="ticket-top">
+            <div class="ticket-icon">●</div>
+            <span class="tag tag-two">2 Player</span>
+          </div>
+          <h3>Connect Four</h3>
+          <p>Drop discs down a 7×6 tower. Line up four in a row before your opponent boxes you out.</p>
+          <div class="ticket-foot">
+            <span class="difficulty">DIFFICULTY · MEDIUM</span>
+            <a class="play-link" href="games/connect-four.html">Play →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <section id="one-player">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">◆ Room two ◆</span>
+        <h2>Solo play</h2>
+        <p>Puzzle and pattern games for whenever you've got the lounge to yourself.</p>
+      </div>
+      <div class="ticket-grid" data-group="one">
+
+        <article class="ticket" data-tag="one">
+          <div class="ticket-top">
+            <div class="ticket-icon">🔢</div>
+            <span class="tag tag-one">1 Player</span>
+          </div>
+          <h3>Sudoku</h3>
+          <p>Fill the 9×9 grid so every row, column and 3×3 box holds each digit 1–9 exactly once.</p>
+          <div class="ticket-foot">
+            <span class="difficulty">DIFFICULTY · HARD</span>
+            <a class="play-link" href="games/sudoku.html">Play →</a>
+          </div>
+        </article>
+
+        <article class="ticket" data-tag="one">
+          <div class="ticket-top">
+            <div class="ticket-icon">🔍</div>
+            <span class="tag tag-one">1 Player</span>
+          </div>
+          <h3>Word Hunt</h3>
+          <p>Sweep a letter grid to find every hidden word, in any direction, before the clock runs out.</p>
+          <div class="ticket-foot">
+            <span class="difficulty">DIFFICULTY · MEDIUM</span>
+            <a class="play-link" href="games/word-search.html">Play →</a>
+          </div>
+        </article>
+
+        <article class="ticket" data-tag="one">
+          <div class="ticket-top">
+            <div class="ticket-icon">🃏</div>
+            <span class="tag tag-one">1 Player</span>
+          </div>
+          <h3>Memory Match</h3>
+          <p>Flip two tiles at a time, remember what's where, and clear the board in as few moves as possible.</p>
+          <div class="ticket-foot">
+            <span class="difficulty">DIFFICULTY · EASY</span>
+            <a class="play-link" href="games/memory-match.html">Play →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre — built for quick breaks, best enjoyed with a snack.</span>
+    <a href="index.html">← Back home</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const tickets = document.querySelectorAll('.ticket');
+  const sections = { two: document.getElementById('two-player'), one: document.getElementById('one-player') };
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      if (filter === 'all') {
+        tickets.forEach(t => t.style.display = '');
+        sections.two.style.display = '';
+        sections.one.style.display = '';
+      } else {
+        tickets.forEach(t => t.style.display = t.dataset.tag === filter ? '' : 'none');
+        sections.two.style.display = filter === 'two' ? '' : 'none';
+        sections.one.style.display = filter === 'one' ? '' : 'none';
+      }
+    });
+  });
+</script>
+</body>
+</html>

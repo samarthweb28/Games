@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Centre — Arcade Lounge</title>
+<meta name="description" content="A free browser arcade with two-player showdowns and solo brain games — Tic Tac Toe, Connect Four, Memory Match, Sudoku and Word Hunt.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand">
+      <span class="bulb-row"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      GAME CENTRE
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="marquee-frame">
+        <span class="eyebrow">◆ Open 24 hours · no coins required ◆</span>
+        <h1>Step up to the <span>arcade</span> lounge.</h1>
+        <p>Five games under one roof — pull up a second chair for head‑to‑head battles, or settle in solo with a puzzle. No installs, no accounts, no ads. Just press play.</p>
+        <div class="btn-row">
+          <a href="games.html" class="btn btn-primary">Browse all games →</a>
+          <a href="games.html#two-player" class="btn btn-ghost">Find a 2‑player game</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>5</strong><span>GAMES ON THE FLOOR</span></div>
+          <div><strong>2</strong><span>HEAD‑TO‑HEAD TITLES</span></div>
+          <div><strong>3</strong><span>SOLO BRAIN GAMES</span></div>
+          <div><strong>$0</strong><span>COST TO PLAY</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">◆ On the floor tonight ◆</span>
+        <h2>Featured cabinets</h2>
+        <p>A quick look at what's waiting for you. Every game runs right in the browser, tuned for phone, tablet and desktop.</p>
+      </div>
+      <div class="ticket-grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <section id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">◆ How it works ◆</span>
+        <h2>Three steps to the high score</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Pick a cabinet</h3>
+          <p>Head to the Games floor and choose a two‑player showdown or a solo puzzle — filter by type if you already know what you're after.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Grab a second player (optional)</h3>
+          <p>Tic Tac Toe and Connect Four are built for hot‑seat play — pass the same screen back and forth with a friend.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Chase the win</h3>
+          <p>Every game tracks your progress — moves, time, or streaks — right on screen. Hit reset and go again.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Game Centre — built for quick breaks, best enjoyed with a snack.</span>
+    <a href="games.html">See all games →</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  const games = [
+    { icon:'✕○', name:'Tic Tac Toe', tag:'two', desc:'The classic 3×3 grid showdown. First to three in a row wins the round.', href:'games/tic-tac-toe.html', diff:'Easy' },
+    { icon:'●', name:'Connect Four', tag:'two', desc:'Drop discs, stack strategy, connect four before your opponent does.', href:'games/connect-four.html', diff:'Medium' },
+    { icon:'🔢', name:'Sudoku', tag:'one', desc:'Fill the 9×9 grid — every row, column and box gets one of each digit.', href:'games/sudoku.html', diff:'Hard' },
+    { icon:'🔍', name:'Word Hunt', tag:'one', desc:'Sweep the letter grid to find every hidden word before the timer runs out.', href:'games/word-search.html', diff:'Medium' },
+    { icon:'🃏', name:'Memory Match', tag:'one', desc:'Flip tiles, remember pairs, clear the board in as few moves as you can.', href:'games/memory-match.html', diff:'Easy' },
+  ];
+  const grid = document.getElementById('featured-grid');
+  grid.innerHTML = games.map(g => `
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="ticket-icon">${g.icon}</div>
+        <span class="tag ${g.tag === 'two' ? 'tag-two' : 'tag-one'}">${g.tag === 'two' ? '2 Player' : '1 Player'}</span>
+      </div>
+      <h3>${g.name}</h3>
+      <p>${g.desc}</p>
+      <div class="ticket-foot">
+        <span class="difficulty">DIFFICULTY · ${g.diff.toUpperCase()}</span>
+        <a class="play-link" href="${g.href}">Play →</a>
+      </div>
+    </article>
+  `).join('');
+</script>
+</body>
+</html>
